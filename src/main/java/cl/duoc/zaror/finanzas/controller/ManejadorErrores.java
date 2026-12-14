@@ -1,5 +1,6 @@
 package cl.duoc.zaror.finanzas.controller;
 
+import cl.duoc.zaror.finanzas.service.ConflictoException;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
@@ -17,6 +18,16 @@ public class ManejadorErrores {
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<Map<String, String>> noEncontrado(NoSuchElementException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(ConflictoException.class)
+    public ResponseEntity<Map<String, String>> conflicto(ConflictoException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> reglaInvalida(IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
